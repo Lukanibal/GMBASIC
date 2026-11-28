@@ -1,9 +1,12 @@
 draw_set_font(fntCQMono);
 
-function TOKEN(_kind, _value) constructor 
+function TOKEN(_kind, _value, _color = c_white, _start = 1) constructor 
 {
     kind = _kind;
     value = _value;
+    color = _color;
+    start = _start;
+    length = string_length(_value);
 }
 
 function SCRIPT(_text = "") constructor
@@ -11,15 +14,16 @@ function SCRIPT(_text = "") constructor
     text = _text;
     lines = [];
     tokens = [];
+    line_tokens = []
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.26.1";
+    output = $"GMBASIC v26.11.28.0";
     variables =  {};
     pc = 0;
     running = false;
     steps = 0;
-    _out_of_time = false;
+    time_budget = 8000;
     call_stack = [];
     
     current_line = -1;
@@ -42,13 +46,6 @@ function SCRIPT(_text = "") constructor
     has_built_frame = false;
     //also graphics but kinda seperate
     sprites = {};
-    
-    clear_caches = function()
-    {
-        func_cache = [];
-        if_cache = [];
-        let_cache = [];
-    }
     
     start = function()
     {
@@ -135,6 +132,7 @@ function SCRIPT(_text = "") constructor
         if(_tokenize)
         {
             self.tokens = tokenize(self);
+            self.line_tokens = [];
         }
         
     }
@@ -155,9 +153,10 @@ function SCRIPT(_text = "") constructor
             text += lines[_i] + "\r\n";
         }
         self.tokens = tokenize(self);
+        self.line_tokens = [];
     }
     
-    run = function( _steps = 1600)
+    run = function( _steps = 3200)
     {
         var _i = self.pc;
         var _len = array_length(self.tokens);
@@ -166,6 +165,7 @@ function SCRIPT(_text = "") constructor
         self.steps = _steps;
         _check = 0;
         _yield = false;
+        var _out_of_time = false;
         
         if (self.waiting_for_input)
         {
@@ -560,9 +560,9 @@ function SCRIPT(_text = "") constructor
             if (_check >= 32) 
             { 
                 _check = 0; 
-                if (get_timer() - _start >= _steps) 
+                if (get_timer() - _start >= time_budget) 
                 {
-                    _out_of_time = true; 
+                    _yeild = true; 
                 }
             }
         }
@@ -666,18 +666,25 @@ function tokenizer(_line, _tokens = [])
         else if (is_digit(_ch))///NUMBERS
         {
             var _value = "";
-            
+            var _start = _i;
             while (_i <= _len && is_digit(string_char_at(_line, _i)) || _i <= _len && string_char_at(_line, _i) == ".")
             {
                 _value += string_char_at(_line, _i);
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("NUMBER", _value));
+            var _col = c_lime;
+            if(array_length(_tokens) == 0)
+            {
+                _col = c_gray;
+            }
+                
+            array_push(_tokens, new TOKEN("NUMBER", _value, _col, _start, _i - _start));
         }
         else if (is_letter(_ch))//WORDS
         {
             var _value = "";
+            var _start = _i;
             
             while (_i <= _len && (is_letter(string_char_at(_line, _i)) || is_digit(string_char_at(_line, _i)) || string_char_at(_line, _i) == "_"))
             {
@@ -685,11 +692,30 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("WORD", _value));
+            var _col = global.theme[$ "TEXT"];
             
+            if (array_contains(objSystem.RESERVED.KEYWORDS, _value))
+            {
+                _col = global.theme[$ "KEYWORDS"];
+            }
+            else if (struct_exists(global.function_bridge, _value))
+            {
+                _col = global.theme[$ "FUNCTIONS"];
+            }
+            else if (struct_exists(objSystem.RESERVED.WORDS, _value))
+            {
+                _col = global.theme[$ "RESERVED"];
+            }
+            else if (struct_exists(objSystem.program.variables, _value))
+            {
+                _col = global.theme[$ "VARIABLES"];
+            }
+            
+            array_push(_tokens, new TOKEN("WORD", _value, _col, _start, _i - _start));
         }
         else if (_ch == "\"")//STRINGS
         {
+            var _start = _i;
             _i++;
             var _value = "";
             
@@ -715,7 +741,7 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("STRING", _value));
+            array_push(_tokens, new TOKEN("STRING", _value, global.theme[$ "STRINGS"], _start, (_i - _start) + 2));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
         }
         else
         {
@@ -732,8 +758,23 @@ function tokenizer(_line, _tokens = [])
             }
             else
             {
-                array_push(_tokens, new TOKEN("SYMBOL", _ch));
-                _i++;
+                var _start = _i;
+                var _next = "";
+                if (_i < _len)
+                {
+                    _next = string_char_at(_line, _i + 1);
+                }
+                
+                if ((_ch == "<" && (_next == ">" || _next == "=")) || (_ch == ">" && _next == "="))
+                {
+                    _i += 2;
+                    array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, c_white, _start, 2));
+                }
+                else
+                {
+                    _i++;
+                    array_push(_tokens, new TOKEN("SYMBOL", _ch, c_white, _start, 1));
+                }
             }
         }
     }
@@ -2212,7 +2253,7 @@ function evaluate_postfix(_pf)
                         return 0;
                     }
                     
-                    var _id = zip_unzip(_args[1], _args[2]);
+                    var _id = zip_unzip_async(_args[1], _args[2]);
                     array_push(objSystem.zip_async_callbacks, {name : _args[0], id: _id});
                     array_push(_values, _id);
                     break;

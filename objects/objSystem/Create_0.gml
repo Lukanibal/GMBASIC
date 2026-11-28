@@ -9,12 +9,12 @@ on = true;
 project = -1;
 
 ///matricies
-proj_mat = camera_get_proj_mat(view_camera);
-view_mat = camera_get_view_mat(view_camera);
+proj_mat = camera_get_proj_mat(view_camera[0]);
+view_mat = camera_get_view_mat(view_camera[0]);
 world_mat = matrix_world;
 
-original_proj_mat = camera_get_proj_mat(view_camera);
-original_view_mat = camera_get_view_mat(view_camera);
+original_proj_mat = camera_get_proj_mat(view_camera[0]);
+original_view_mat = camera_get_view_mat(view_camera[0]);
 original_world_mat = matrix_world;
 
 program_scroll_y = 0;
@@ -100,6 +100,23 @@ function SPECIAL() constructor
         "CULL_COUNTERCLOCKWISE" : 2,
         "DONT_CULL" : 0
     }
+    
+    KEYWORDS = 
+    [
+        "LET",
+        "PRINT",
+        "IF",
+        "THEN",
+        "ELSE",
+        "GOTO",
+        "GOSUB",
+        "RETURN",
+        "DIM",
+        "END",
+        "INPUT",
+        "CLS",
+        "VSYNC"
+    ]
 }
 
 RESERVED = new SPECIAL();
@@ -111,17 +128,13 @@ call_later(0.5, time_source_units_seconds, function()
 
 tasks = [];
 program = new SCRIPT();
-program.add_line("10 TYPE NEW TO BEGIN A NEW BASIC PROGRAM");
-program.add_line("20 TYPE RUN OR HIT F5 TO RUN THE PROGRAM\nAND HIT ESCAPE TO GO BACK TO EDIT MODE");
+program.add_line("10 TYPE NEW TO BEGIN A NEW BASIC PROGRAM", false);
+program.add_line("20 TYPE RUN OR HIT F5 TO RUN THE PROGRAM ", false);
+program.add_line("30 AND HIT ESCAPE TO GO BACK TO EDIT MODE", false)
 back_task = -1;
 
-row_length = 0;
-var _row = "";
-repeat(80)
-{
-    _row += "_";
-}
-row_length = string_width(_row);
+char_width = string_width("M");
+row_length = char_width*80;
 ini_open("prefs.ini");
 
 text_color = ini_read_real("SETTINGS", "TEXT", c_white);
@@ -138,3 +151,4 @@ if(room == rmRunnerOnly && program.lines[0] == "10 TYPE NEW TO BEGIN A NEW BASIC
 }
 
 _scissor = gpu_get_scissor();
+

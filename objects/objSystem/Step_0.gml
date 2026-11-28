@@ -270,7 +270,7 @@ else
                 _handled = true;
             }
             else
-            if(string_count("AUTO", typed_text))
+            if(string_count("AUTO ", typed_text))
            {
                 
                 var _end = real(string_digits(typed_text))
@@ -278,7 +278,7 @@ else
                 {
                     program.add_line($"{_j}", false);
                 }
-                notify($"AUTOMATICALLY ADDED {_end} LINES, DESTRUCTIVELY")    
+                notify($"AUTOMATICALLY ADDED {_end/10} LINES, DESTRUCTIVELY")    
                 typed_text = "";
                 position = 1; 
                 _handled = true;

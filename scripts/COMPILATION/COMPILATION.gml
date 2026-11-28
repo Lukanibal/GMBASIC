@@ -18,7 +18,7 @@ function compile()
     directory_create(_file);
     
     file_copy("Runner/data.win", _file+"/data.win");
-    file_copy("Runner/new_blank.exe", _file+$"/{objSystem.project.name}.exe");
+    file_copy("Runner/REPLicator.exe", _file+$"/{objSystem.project.name}.exe");
     file_copy("Runner/options.ini", _file+"/options.ini");
     
     directory_create(_file+"/assets/");

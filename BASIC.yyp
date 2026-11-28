@@ -21,11 +21,11 @@
           "CopyToMask":"0",
         },
       },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"data.win","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
-    {"$GMIncludedFile":"","%Name":"new_blank.exe","ConfigValues":{
+    {"$GMIncludedFile":"","%Name":"REPLicator.exe","ConfigValues":{
         "RUNNER":{
           "CopyToMask":"0",
         },
-      },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"new_blank.exe","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+      },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"REPLicator.exe","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"options.ini","ConfigValues":{
         "RUNNER":{
           "CopyToMask":"0",
@@ -54,6 +54,7 @@
     {"id":{"name":"save_files","path":"scripts/save_files/save_files.yy",},},
     {"id":{"name":"screen_saver","path":"scripts/screen_saver/screen_saver.yy",},},
     {"id":{"name":"SystemMacros","path":"scripts/SystemMacros/SystemMacros.yy",},},
+    {"id":{"name":"THEMING","path":"scripts/THEMING/THEMING.yy",},},
     {"id":{"name":"VERTEX_BUFFERS","path":"scripts/VERTEX_BUFFERS/VERTEX_BUFFERS.yy",},},
     {"id":{"name":"sprPalette","path":"sprites/sprPalette/sprPalette.yy",},},
     {"id":{"name":"sprPixel","path":"sprites/sprPixel/sprPixel.yy",},},

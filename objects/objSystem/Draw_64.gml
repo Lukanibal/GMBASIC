@@ -211,9 +211,18 @@ if(room == rmConsole)
         var _first_line = max(0, floor(program_scroll_y / _line_h));
         var _last_line = min(_line_count - 1, ceil((program_scroll_y + _pane_height) / _line_h));
         
+        
+        var _max_chars = 150;
+        
+        if (array_length(program.line_tokens) < _line_count)
+        {
+            array_resize(program.line_tokens, _line_count);
+        }
+        
         for (var _i = _first_line; _i <= _last_line; _i++)
         {
             var _y = _pane_top + (_i * _line_h) - program_scroll_y;
+            var _line = program.lines[_i];
             
             if (_i == program.current_line)
             {
@@ -221,9 +230,25 @@ if(room == rmConsole)
                 draw_rectangle( _pane_left, _y, _pane_left + _pane_width, _y + _line_h, false );
             }
             
-            draw_set_color(text_color);
-            draw_text(_pane_left, _y, string_copy(program.lines[_i], 1, 150));
+            var _entry = program.line_tokens[_i];
+            if (!is_struct(_entry) || _entry.text != _line)
+            {
+                _entry = { text: _line, tokens: tokenizer(_line) };
+                program.line_tokens[_i] = _entry;
+            }
+            
+            var _tokens = _entry.tokens;
+            var _count = array_length(_tokens);
+            for (var _t = 0; _t < _count; _t++)
+            {
+                var _tok = _tokens[_t];
+                if (_tok.start > _max_chars) break;
+                
+                draw_set_color(_tok.color);
+                draw_text(_pane_left + (_tok.start - 1) * char_width, _y, string_copy(_line, _tok.start, min(_tok.length, _max_chars - _tok.start + 1)));
+            }
         }
+        draw_set_color(text_color);
         gpu_set_scissor(_scissor);
     
     
