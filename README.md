@@ -1,6 +1,6 @@
 ![GMBASIC Logo](options/main/template_icon.png)
 # GMBASIC Language Reference
-CURRENT LANGUAGE SPEC AS OF `v26.11.26.2`
+CURRENT LANGUAGE SPEC AS OF `v26.11.29.0`
 
 A LIVE DEMO OF GMBASIC CAN BE FOUND ON ITCH.IO, YOU CAN ALSO DOWNLOAD A WINDOWS BUILD OF IT [HERE!](https://lukanspellweaver.itch.io/gmbasic)
 
@@ -50,7 +50,7 @@ A simple `GOSUB` example:
 20 GOTO 50
 30 PRINT "THIS LINE IS SKIPPED\N"
 40 END
-50 PRINT "GOTO JUMPED HERE\n"
+50 PRINT "GOTO JUMPED HERE\N"
 60 END
 ```
 
@@ -79,10 +79,19 @@ The Editor itself has some useful commands that cannot be used in a BASIC progra
 |`BACKGROUND <COLORNAME>`| Set the IDE BACKGROUND COLOR.|
 |`AUTO <NUMBER>`| Will fill from 10 to `<NUMBER>` with blank lines in `10` line increments.|
 |`BUILD`|Export your project to a runnable EXE that you can share!|
+|`THEME`| Opens the Windows File Dialog to fins a theme.json file to load, this theme will replace the default theme on subsequent loads.|
   ___
 
 The `F5` key is a nifty `RUN` shortcut!   
-`ESCAPE` will halt the runner, and `F5` or `RUN` will continue it.
+`ESCAPE` will halt the runner, and `F5` or `RUN` will continue it.  
+  
+You can toggle between the Variable and Console view with the button on the top of the Input area. 
+
+## Syntax Highlighter
+`v26.11.28.0` introduced this feature, and it is still being worked on!  
+Booting `GMBASIC` will now create or read a `theme.json` file, it generates with the default theme and is user editable!  
+Things like `KEYWORDS`, `RESERVED VARIABLES`, `STRINGS`, general `TEXT`, and `FUNCTIONS` can all be color coded now!  
+`VARIABLES` will be color coded on first run, keep in mind variables get highlighted at run time, so if you add a bunch of new ones the Syntax Highlighter will operate off of a stale cache until a new run!  
 
 ## Constants and Reserved Words 
 The following words cannot be used as variable names as they are reserved by the system, it will not stop you from trying to set them, but the reserved system value will always be returned.  
@@ -346,7 +355,7 @@ Buffers are a way to store and manipulate data FAST.
 Always remember to DELETE buffers when you're done with them, they are NOT garbage collected!  
 
 Buffer Types are constants:  
-| Constant| Description |
+| Constant| Description |   
 |---|---|
 |`BUFF_GROW`| a buffer that grows past it's initial size|
 |`BUFF_FIXED`| a buffer that will NOT grow beyond it's initial size.|
