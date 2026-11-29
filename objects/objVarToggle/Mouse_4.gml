@@ -1,0 +1,1 @@
+objSystem.view_vars = !objSystem.view_vars;

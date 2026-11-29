@@ -21,16 +21,16 @@
           "CopyToMask":"0",
         },
       },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"data.win","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
-    {"$GMIncludedFile":"","%Name":"REPLicator.exe","ConfigValues":{
-        "RUNNER":{
-          "CopyToMask":"0",
-        },
-      },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"REPLicator.exe","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"options.ini","ConfigValues":{
         "RUNNER":{
           "CopyToMask":"0",
         },
       },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"options.ini","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"REPLicator.exe","ConfigValues":{
+        "RUNNER":{
+          "CopyToMask":"0",
+        },
+      },"CopyToMask":-1,"filePath":"datafiles/Runner","name":"REPLicator.exe","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
   "LibraryEmitters":[],
@@ -42,6 +42,7 @@
     {"id":{"name":"fntCQMono","path":"fonts/fntCQMono/fntCQMono.yy",},},
     {"id":{"name":"objSystem","path":"objects/objSystem/objSystem.yy",},},
     {"id":{"name":"objSystemNotification","path":"objects/objSystemNotification/objSystemNotification.yy",},},
+    {"id":{"name":"objVarToggle","path":"objects/objVarToggle/objVarToggle.yy",},},
     {"id":{"name":"rmConsole","path":"rooms/rmConsole/rmConsole.yy",},},
     {"id":{"name":"rmRunnerOnly","path":"rooms/rmRunnerOnly/rmRunnerOnly.yy",},},
     {"id":{"name":"basic_loaders","path":"scripts/basic_loaders/basic_loaders.yy",},},
@@ -58,6 +59,7 @@
     {"id":{"name":"VERTEX_BUFFERS","path":"scripts/VERTEX_BUFFERS/VERTEX_BUFFERS.yy",},},
     {"id":{"name":"sprPalette","path":"sprites/sprPalette/sprPalette.yy",},},
     {"id":{"name":"sprPixel","path":"sprites/sprPixel/sprPixel.yy",},},
+    {"id":{"name":"sprVarToggle","path":"sprites/sprVarToggle/sprVarToggle.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",

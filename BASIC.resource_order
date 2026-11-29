@@ -4,6 +4,7 @@
     {"name":"fntCQMono","order":1,"path":"fonts/fntCQMono/fntCQMono.yy",},
     {"name":"objSystem","order":3,"path":"objects/objSystem/objSystem.yy",},
     {"name":"objSystemNotification","order":7,"path":"objects/objSystemNotification/objSystemNotification.yy",},
+    {"name":"objVarToggle","order":21,"path":"objects/objVarToggle/objVarToggle.yy",},
     {"name":"rmRunnerOnly","order":13,"path":"rooms/rmRunnerOnly/rmRunnerOnly.yy",},
     {"name":"basic_loaders","order":10,"path":"scripts/basic_loaders/basic_loaders.yy",},
     {"name":"COMPILATION","order":17,"path":"scripts/COMPILATION/COMPILATION.yy",},
@@ -19,5 +20,6 @@
     {"name":"VERTEX_BUFFERS","order":18,"path":"scripts/VERTEX_BUFFERS/VERTEX_BUFFERS.yy",},
     {"name":"sprPalette","order":5,"path":"sprites/sprPalette/sprPalette.yy",},
     {"name":"sprPixel","order":12,"path":"sprites/sprPixel/sprPixel.yy",},
+    {"name":"sprVarToggle","order":20,"path":"sprites/sprVarToggle/sprVarToggle.yy",},
   ],
 }

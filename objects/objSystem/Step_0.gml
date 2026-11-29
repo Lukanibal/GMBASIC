@@ -186,6 +186,17 @@ else
                  position = 1;
                  program.output = "";
                 _handled = true;
+           }else
+            if(typed_text == "THEME")
+           {
+                load_theme(get_open_filename("JSON Themes|theme.json", ""));
+                var _fi = file_text_open_write("theme.json");
+                var _data = file_text_write_string(_fi, json_stringify(global.default_theme));
+                file_text_writeln(_fi);
+                file_text_close(_fi);
+                typed_text = "";
+                position = 1;
+                _handled = true;
            }
             else if(typed_text == "HELP" || typed_text == "?")
             {
@@ -370,7 +381,7 @@ if(room == rmConsole)
    }
    else if(viewing)
    {
-       window_set_caption("GMBASIC - VIEWING PROGRAM OUTPUT");
+       window_set_caption("GMBASIC - VIEWING PROGRAM");
    }
    else 
    {
@@ -384,14 +395,27 @@ if(program.running && program.steps <= 0 && objSystem.running)
     program.run();
 }
 
+
+
 ///scroll program
-var _pane_left = row_length + 20;
-var _pane_top = 10;
-var _pane_width = room_width - _pane_left;
-var _pane_height = 600; 
+///get some measurements for the GUI!
+var _width = window_get_width();
+var _height = window_get_height();
+//I like to break my UI into sections, so I also store the "section" widths and heigths
+var _seg_width = _width/6;
+var _seg_height = _height/4; 
 
+var _pane_left = _seg_width * 4;
+if(viewing)
+{
+    _pane_left = 0;
+}
+var _pane_top = 0;
+var _pane_width = _width - _pane_left;
+var _pane_height = _seg_height * 3; 
+var _line_h = 24;
 
-if (mouse_x >= _pane_left && mouse_x <= room_width && mouse_y >= _pane_top && mouse_y <= _pane_top + _pane_height)
+if (mouse_x >= _pane_left && mouse_x <= _pane_width && mouse_y >= _pane_top && mouse_y <= _pane_top + _pane_height)
 {
     if (mouse_wheel_up())
     {
@@ -474,3 +498,5 @@ else
 }
 
 
+viewing = !running;
+view_console = !view_vars;

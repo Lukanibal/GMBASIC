@@ -6,7 +6,15 @@ function TOKEN(_kind, _value, _color = c_white, _start = 1) constructor
     value = _value;
     color = _color;
     start = _start;
-    length = string_length(_value);
+    if(kind == "STRING")
+    {
+        length = string_length(_value)+2;
+    }
+    else
+    {
+        length = string_length(_value);
+    }
+    
 }
 
 function SCRIPT(_text = "") constructor
@@ -18,7 +26,7 @@ function SCRIPT(_text = "") constructor
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.28.0";
+    output = $"GMBASIC v26.11.29.0";
     variables =  {};
     pc = 0;
     running = false;
@@ -28,6 +36,7 @@ function SCRIPT(_text = "") constructor
     
     current_line = -1;
     return_spot = 0;
+    program_line = 0;
     
     errors = [];
     
@@ -58,7 +67,8 @@ function SCRIPT(_text = "") constructor
         graphics = [];
         graphics_build = [];
         has_built_frame = false;
-        current_line = -1;
+        current_line = 0;
+        program_line = 0;
         errors = [];
         call_stack = [];
         running = true;
@@ -166,6 +176,7 @@ function SCRIPT(_text = "") constructor
         _check = 0;
         _yield = false;
         var _out_of_time = false;
+        program_line = 0;
         
         if (self.waiting_for_input)
         {
@@ -175,7 +186,13 @@ function SCRIPT(_text = "") constructor
         while (_i < _len && _running && self.steps > 0 && !_yield)
         {
             var _token = self.tokens[_i];
+            program_line ++;
             
+            if( program_line > array_length(lines)) 
+            {
+                program_line = 0;
+            }
+             
             if (_token.kind == "NUMBER" && (_i == 0 || self.tokens[_i - 1].kind == "NEWLINE"))
             {
                 self.current_line = real(_token.value);
@@ -567,6 +584,13 @@ function SCRIPT(_text = "") constructor
             }
         }
         
+        
+        if(objSystem.show_highlight)
+        {
+            objSystem.program_scroll_y = program_line * 24;
+        }
+            
+
         self.pc = _i;
         self.running = _running;
         
@@ -734,6 +758,7 @@ function tokenizer(_line, _tokens = [])
                     _value += _c;
                     _i++;
                 }
+                
             }
             
             if (_i <= _len)
@@ -741,7 +766,31 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("STRING", _value, global.theme[$ "STRINGS"], _start, (_i - _start) + 2));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
+            array_push(_tokens, new TOKEN("STRING", _value, global.theme[$ "STRINGS"], _start, (_i - _start)));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
+        }
+        else if (_ch == "'")//COMMENTS
+        {
+            var _start = _i;
+            _i++;
+            var _value = "";
+            
+            while (_i <= _len && string_char_at(_line, _i) != "'")
+            {
+                var _c = string_char_at(_line, _i);
+                
+                _value += _c;
+                _i++;
+            }
+            
+                _value += _c;
+                _i++;
+                _value += _c;
+            if (_i <= _len)
+            {
+                _i++;
+            }
+            
+            array_push(_tokens, new TOKEN("COMMENT", _value, global.theme[$ "COMMENTS"], _start, (_i - _start)));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
         }
         else
         {
@@ -2464,7 +2513,7 @@ function notify(_text, _halt = false)
     }
 }
 
-/// @returns {struct|undefined} the pixel top and height of a program line in the pane
+/// @returns {struct|undefined} this is the most expensive thing in the project to run, stop it
 function program_line_bounds(_line_num, _width)
 {
     var _count = array_length(objSystem.program.lines);

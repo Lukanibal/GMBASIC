@@ -1,7 +1,7 @@
 typed_text = "";
 program_text = "";
 running = false;
-viewing = false;
+viewing = true;
 position = 1;
 cursor = "|";
 on = true;
@@ -25,6 +25,9 @@ variables_scroll_speed = 36;
 
 errors_scroll_y = 0;
 errors_scroll_speed = 36;
+
+view_vars = true;
+view_console = true;
 
 ///graphics api
 graphics_color = c_white;
@@ -152,3 +155,11 @@ if(room == rmRunnerOnly && program.lines[0] == "10 TYPE NEW TO BEGIN A NEW BASIC
 
 _scissor = gpu_get_scissor();
 
+
+
+
+surface_cam = camera_create();
+main_cam = camera_create();
+
+last_w = window_get_width();
+last_h = window_get_height();
