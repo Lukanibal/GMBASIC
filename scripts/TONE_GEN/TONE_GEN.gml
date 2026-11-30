@@ -5,7 +5,7 @@
 #macro TONE_RATE 22050
 #macro TONE_SAMPLES 512
 #macro TONE_BYTES TONE_SAMPLES * 2
-#macro TONE_BUFF_COUNT 6
+#macro TONE_BUFF_COUNT 8
 enum WAVEFORMS
 {
     square, 
@@ -18,7 +18,7 @@ function SOUND_CHIP() constructor
 {
     queue = audio_create_play_queue(buffer_s16, TONE_RATE, audio_mono);
     buffers = [];
-    voices = [{frequency:440, volume:0.0, waveform:WAVEFORMS.square, phase:0, id:"AUDIO1"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.sawtooth, phase:0, id:"AUDIO1"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.triangle, phase:0, id:"AUDIO1"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.noise, phase:0, id:"AUDIO1"},
+    voices = [{frequency:440, volume:0.0, waveform:WAVEFORMS.square, phase:0, id:"AUDIO1"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.sawtooth, phase:0, id:"AUDIO2"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.triangle, phase:0, id:"AUDIO3"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.noise, phase:0, id:"AUDIO4"},
     {frequency:440, volume:0.0, waveform:WAVEFORMS.square, phase:0, id:"AUDIO5"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.sawtooth, phase:0, id:"AUDIO6"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.triangle, phase:0, id:"AUDIO7"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.noise, phase:0, id:"AUDIO8"},
     {frequency:440, volume:0.0, waveform:WAVEFORMS.square, phase:0, id:"AUDIO9"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.sawtooth, phase:0, id:"AUDIO10"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.triangle, phase:0, id:"AUDIO11"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.noise, phase:0, id:"AUDIO12"},
     {frequency:440, volume:0.0, waveform:WAVEFORMS.square, phase:0, id:"AUDIO13"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.sawtooth, phase:0, id:"AUDIO14"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.triangle, phase:0, id:"AUDIO15"}, {frequency:440, volume:0.0, waveform:WAVEFORMS.noise, phase:0, id:"AUDIO16"},];

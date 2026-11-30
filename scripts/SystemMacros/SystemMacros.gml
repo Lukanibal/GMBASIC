@@ -234,9 +234,9 @@ function SCRIPT(_text = "") constructor
                 else if (_token.value == "GOTO")
                 {
                     
-                    if (_i + 1 >= _len || (self.tokens[_i + 1].kind != "NUMBER" || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value)))
+                    if ((_i + 1 >= _len || self.tokens[_i + 1].kind != "NUMBER") && (_i + 1 >= _len || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value)))
                     {
-                        notify("GOTO: EXPECTED A LINE NUMBER OR LABEL", true);
+                        notify($"{current_line}:GOTO: EXPECTED A LINE NUMBER OR LABEL", true);
                         _running = false;
                     }
                     
@@ -267,9 +267,9 @@ function SCRIPT(_text = "") constructor
                 }
                 else if (_token.value == "GOSUB")
                 {
-                    if (_i + 1 >= _len || (self.tokens[_i + 1].kind != "NUMBER" || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value)))
+                    if ((_i + 1 >= _len || (self.tokens[_i + 1].kind != "NUMBER") && (_i + 1 >= _len || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value))))
                     {
-                        notify("GOSUB: EXPECTED A LINE NUMBER OR LABEL", true);
+                        notify($"{current_line}:GOSUB: EXPECTED A LINE NUMBER OR LABEL", true);
                         _running = false;
                     }
                     else
@@ -286,12 +286,12 @@ function SCRIPT(_text = "") constructor
                         
                         if (_target == -1)
                         {
-                            notify("GOSUB: TARGET LINE NOT FOUND", true);
+                            notify($"{current_line}:GOSUB: TARGET LINE NOT FOUND", true);
                             _running = false;
                         }
                         else if (array_length(self.call_stack) >= 64)
                         {
-                            notify("GOSUB: STACK OVERFLOW", true);
+                            notify($"{current_line}:GOSUB: STACK OVERFLOW", true);
                             _running = false;
                         }
                         else
@@ -305,7 +305,7 @@ function SCRIPT(_text = "") constructor
                 {
                     if (array_length(self.call_stack) == 0)
                     {
-                        notify("RETURN WITHOUT GOSUB", true);
+                        notify($"{current_line}:RETURN WITHOUT GOSUB", true);
                         _running = false;
                     }
                     else
@@ -2559,6 +2559,7 @@ function notify(_text, _halt = false)
     {
         objSystem.running = false;
         objSystem.program.running = false;
+        objSystem.viewing = true;
     }
 }
 

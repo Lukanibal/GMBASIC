@@ -422,9 +422,9 @@ _pane_left = row_length + 20;
 _pane_top = 615;
 _pane_width = window_get_width() - _pane_left;
 _pane_height = window_get_height() - _pane_top;
-var _line_h = 24;
+_line_h = 24;
 
-if (mouse_x >= _pane_left &&  mouse_x <= _pane_left + _pane_width &&  mouse_y >= _pane_top &&  mouse_y <= _pane_top + _pane_height)
+if (mouse_x >= _pane_left &&  mouse_x <= _pane_left + _pane_width &&  mouse_y >= _pane_top &&  mouse_y <= _pane_top + _pane_height && view_vars)
 {
     if (mouse_wheel_up())
     {
@@ -443,7 +443,7 @@ _max_scroll = max(0, _content_height - _visible_height);
 variables_scroll_y = clamp(variables_scroll_y, 0, _max_scroll);
 
 /// //SCROLL ERRORS
-if (mouse_x >= _pane_left && mouse_x <= room_width && mouse_y >= _pane_top && mouse_y <= _pane_top + _pane_height)
+if (mouse_x >= _pane_left && mouse_x <= room_width && mouse_y >= _pane_top && mouse_y <= _pane_top + _pane_height && view_console)
 {
     if (mouse_wheel_up())
     {
