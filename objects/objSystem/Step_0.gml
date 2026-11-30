@@ -373,21 +373,7 @@ else
    }
 }
 
-if(room == rmConsole)
-{
-   if(running)
-   {
-       window_set_caption("GMBASIC - RUNNING");
-   }
-   else if(viewing)
-   {
-       window_set_caption("GMBASIC - VIEWING PROGRAM");
-   }
-   else 
-   {
-       window_set_caption("GMBASIC - EDITING");
-   }
-}
+
 ///keep running!
 if(program.running && program.steps <= 0 && objSystem.running)
 {

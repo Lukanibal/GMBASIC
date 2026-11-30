@@ -26,7 +26,7 @@ function SCRIPT(_text = "") constructor
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.29.0";
+    output = $"GMBASIC v26.11.30.0";
     variables =  {};
     pc = 0;
     running = false;
@@ -37,6 +37,8 @@ function SCRIPT(_text = "") constructor
     current_line = -1;
     return_spot = 0;
     program_line = 0;
+    
+    jump_table = {};
     
     errors = [];
     
@@ -205,6 +207,12 @@ function SCRIPT(_text = "") constructor
             else if (_token.kind == "WORD")
             {
                 
+                if(self.tokens[_i + 1].value == ":")
+                {
+                    jump_table[$ self.tokens[_i].value] = program_line;
+                    _i += 2;
+                }
+                else
                 if (_token.value == "PRINT")
                 {
                     var _postfix = to_postfix(self.tokens, _i + 1);
@@ -225,9 +233,23 @@ function SCRIPT(_text = "") constructor
                 }
                 else if (_token.value == "GOTO")
                 {
+                    
+                    if (_i + 1 >= _len || (self.tokens[_i + 1].kind != "NUMBER" || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value)))
+                    {
+                        notify("GOTO: EXPECTED A LINE NUMBER OR LABEL", true);
+                        _running = false;
+                    }
+                    
                     if (_i + 1 < _len)
                     {
-                        var _target = find_line_token(self.tokens[_i + 1].value);
+                        if (variable_struct_exists(self.jump_table, self.tokens[_i + 1].value))
+                        {
+                            var _target = self.jump_table[$ self.tokens[_i + 1].value];
+                        }
+                        else
+                        {
+                            var _target = find_line_token(self.tokens[_i + 1].value);
+                        }
                         
                         if (_target == -1)
                         {
@@ -245,14 +267,22 @@ function SCRIPT(_text = "") constructor
                 }
                 else if (_token.value == "GOSUB")
                 {
-                    if (_i + 1 >= _len || self.tokens[_i + 1].kind != "NUMBER")
+                    if (_i + 1 >= _len || (self.tokens[_i + 1].kind != "NUMBER" || !variable_struct_exists(self.jump_table, self.tokens[_i + 1].value)))
                     {
-                        notify("GOSUB: EXPECTED A LINE NUMBER", true);
+                        notify("GOSUB: EXPECTED A LINE NUMBER OR LABEL", true);
                         _running = false;
                     }
                     else
                     {
-                        var _target = find_line_token(self.tokens[_i + 1].value);
+                        if (variable_struct_exists(self.jump_table, self.tokens[_i + 1].value))
+                        {
+                            var _target = self.jump_table[$ self.tokens[_i + 1].value];
+                        }
+                        else
+                        {
+                            var _target = find_line_token(self.tokens[_i + 1].value);
+                        }
+                        
                         
                         if (_target == -1)
                         {
