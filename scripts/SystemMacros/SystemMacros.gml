@@ -1,6 +1,6 @@
 draw_set_font(fntCQMono);
 
-function TOKEN(_kind, _value, _color = c_white, _start = 1) constructor 
+function TOKEN(_kind, _value, _color = c_white, _start = 1, _length = string_length(_value)) constructor 
 {
     kind = _kind;
     value = _value;
@@ -12,7 +12,7 @@ function TOKEN(_kind, _value, _color = c_white, _start = 1) constructor
     }
     else
     {
-        length = string_length(_value);
+        length = _length
     }
     
 }
@@ -26,7 +26,7 @@ function SCRIPT(_text = "") constructor
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.30.0";
+    output = $"GMBASIC v26.11.30.1";
     variables =  {};
     pc = 0;
     running = false;
@@ -727,10 +727,10 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-            var _col = c_lime;
+            var _col = global.theme[$ "NUMBER"]
             if(array_length(_tokens) == 0)
             {
-                _col = c_gray;
+                _col = global.theme[$ "LINE_NUMBER"]
             }
                 
             array_push(_tokens, new TOKEN("NUMBER", _value, _col, _start, _i - _start));
@@ -796,7 +796,7 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("STRING", _value, global.theme[$ "STRINGS"], _start, (_i - _start)));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
+            array_push(_tokens, new TOKEN("STRING", _value, global.theme[$ "STRINGS"], _start, (_i - _start)));
         }
         else if (_ch == "'")//COMMENTS
         {
@@ -812,15 +812,12 @@ function tokenizer(_line, _tokens = [])
                 _i++;
             }
             
-                _value += _c;
-                _i++;
-                _value += _c;
             if (_i <= _len)
             {
                 _i++;
             }
             
-            array_push(_tokens, new TOKEN("COMMENT", _value, global.theme[$ "COMMENTS"], _start, (_i - _start)));//This plus 2 covers the quotation marks themselves for the purposes of color coding, it's magic number ADJACENT!
+            array_push(_tokens, new TOKEN("COMMENT", _value, global.theme[$ "COMMENTS"], _start, (_i - _start)));
         }
         else
         {
@@ -832,7 +829,7 @@ function tokenizer(_line, _tokens = [])
             
             if ((_ch == "<" && (_next == ">" || _next == "=")) ||  (_ch == ">" && _next == "="))
             {
-                array_push(_tokens, new TOKEN("SYMBOL", _ch + _next));
+                array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, global.theme[$ "TEXT"]));
                 _i += 2;
             }
             else
@@ -847,12 +844,12 @@ function tokenizer(_line, _tokens = [])
                 if ((_ch == "<" && (_next == ">" || _next == "=")) || (_ch == ">" && _next == "="))
                 {
                     _i += 2;
-                    array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, c_white, _start, 2));
+                    array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, global.theme[$ "TEXT"], _start, 2));
                 }
                 else
                 {
                     _i++;
-                    array_push(_tokens, new TOKEN("SYMBOL", _ch, c_white, _start, 1));
+                    array_push(_tokens, new TOKEN("SYMBOL", _ch, global.theme[$ "TEXT"], _start, 1));
                 }
             }
         }
