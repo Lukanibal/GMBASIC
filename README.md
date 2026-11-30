@@ -292,7 +292,39 @@ There are 16 colors that come packaged with **GMBASIC**
 | `FUCHSIA` |#FF00FF|![](https://placehold.co/16x16/FF00FF/FF00FF.png)|
   ___
 >[!NOTE]
->`MAKECOLORRGB` allows you to create custome colors at runtime!
+>`MAKECOLORRGB` allows you to create custom colors at runtime!
+
+## Audio  
+GMBASIC uses a simulated sound chip with 16 audio channels.
+The following functions deal with playing sounds on the sound chip:  
+| Function| Description |
+|---|---|
+|`TONE(CHANNEL, FREQUENCY, VOLUME, [WAVEFORM])`|Sets the `FREQUENCY`and `VOLUME` of the `CHANNEL`, will stay active until the `VOLUME` is set back to `0`, optionally you may set the type of waveform for the channel.|
+
+`CHANNEL` must be a TONE CHANNEL ID:
+| Constant| Description |
+|---|---|
+|`AUDIO<NUM>`|`NUM` must be 1 - 16, there are only 16 channels!|
+
+>[!NOTE]
+>Changing the waveform type is optional, but once you change it it will stay to whatever you change it to. 
+
+`WAVEFORM` Must be one of the following constants:
+| Constant| Description |
+|---|---|
+|`SQUARE_WF`|A square waveform.|
+|`SAW_WF`|A sawtooth waveform.|
+|`TRI_WF`|A triangle waveform.|
+|`NOISE_WF`|A noise waveform.|
+
+The Audio Array is initialized with the following layout:  
+`AUDIO1-AUDIO4` are square waves,  
+`AUDIO5-AUDIO8` are sawtooth waves,  
+`AUDIO9-AUDIO12` are triangle waves,  
+`AUDIO13-AUDIO16` are noise waves.  
+
+This is just for ease of use so you don't have to set them up.  
+Be sure to set the volume to `0` when you're done with a channel!
 
 ## Input
 You may collect basic input from the user in a few ways:  
@@ -301,7 +333,7 @@ You may collect basic input from the user in a few ways:
 ```
 
 This will halt the program's execution and prompt the user to input text and only resume running when ENTER is pressed.  
-When ENTER is pressed, the input value will be stored in NAME(or whatever variable name you choose) and continue execution. This is useful for text based programs that need input from the user.
+When ENTER is pressed, the input value will be stored in NAME(or whatever variable name you choose) and the program will continue execution. This is useful for text based programs that need input from the user.
   
 The other method is more useful for games, but only checks certain keys.  
 Simply check one of the following CONSTANTS to get instant input feedback!  
@@ -487,6 +519,8 @@ An example of how to use `HTTP_GET`:
 40 IF RESP = "WAITING" THEN GOTO 30
 50 PRINT RESP
 ```
+
+
 
 ## Miscellany
 Various Functions that don't have enough sister functions for their own section yet:
