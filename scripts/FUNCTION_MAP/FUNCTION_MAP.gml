@@ -115,6 +115,9 @@ global.function_bridge =
     
     ///zip files?
     "ZIP_UNZIP" : function_ids.ZIP_UNZIP,
+    
+    //sounds
+    "TONE" : function_ids.TONE
 }
 
 

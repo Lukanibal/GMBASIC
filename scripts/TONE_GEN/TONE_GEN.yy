@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"TONE_GEN",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"TONE_GEN",
+  "parent":{
+    "name":"BASIC",
+    "path":"BASIC.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

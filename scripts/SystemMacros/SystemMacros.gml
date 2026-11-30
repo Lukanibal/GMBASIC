@@ -2307,6 +2307,25 @@ function evaluate_postfix(_pf)
                     array_push(_values, _id);
                     break;
                 }
+                case function_ids.TONE:
+                {
+                    if (_arg_count < 3)
+                    {
+                        notify("TONE: EXPECTS AT LEAST 3 ARGUMENTS", true);
+                        return 0;
+                    }
+                    var _id = _args[0];
+                    objSystem.chip.voices[_id].frequency = _args[1];
+                    objSystem.chip.voices[_id].volume = _args[2];
+                    
+                    if (_arg_count > 3)
+                    {
+                        objSystem.chip.voices[_id].waveform = _args[3];
+                    }
+                    
+                    array_push(_values, 0);
+                    break;
+                }
                 default:
                 {
                     notify("UNKNOWN FUNCTION", true);

@@ -117,7 +117,10 @@ enum function_ids
     
     //3d helpers
     SPHERE_IS_VISIBLE,
-    ZIP_UNZIP
+    ZIP_UNZIP,
+    
+    //sounds
+    TONE
     
     
     

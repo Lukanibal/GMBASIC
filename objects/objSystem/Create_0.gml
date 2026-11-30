@@ -58,8 +58,8 @@ function SPECIAL() constructor
         "KUP" : keyboard_check(vk_up),
         "KDOWN" : keyboard_check(vk_down),
         "KSPACE" : keyboard_check(vk_space),
-        "MX" : mouse_x - 10,
-        "MY" : mouse_y - 10,
+        "MX" : mouse_x/(((window_get_width()/6)*4)/800) ,
+        "MY" : mouse_y/(((window_get_height()/4)*3)/600),
         "MLEFT" : mouse_check_button(mb_left),
         "MRIGHT" : mouse_check_button(mb_right),
         "PI" : pi,
@@ -101,7 +101,28 @@ function SPECIAL() constructor
         "VERTEX_FORMAT_DEFAULT" : global.default_vertex_format,
         "CULL_CLOCKWISE" : 1,
         "CULL_COUNTERCLOCKWISE" : 2,
-        "DONT_CULL" : 0
+        "DONT_CULL" : 0,
+        "AUDIO1" : 0,
+        "AUDIO2" : 1,
+        "AUDIO3" : 2, 
+        "AUDIO4" : 3,
+        "AUDIO5" : 4,
+        "AUDIO6" : 5,
+        "AUDIO7" : 6, 
+        "AUDIO8" : 7,
+        "AUDIO9" : 8,
+        "AUDIO10" : 9,
+        "AUDIO11" : 10, 
+        "AUDIO12" : 11,
+        "AUDIO13" : 12,
+        "AUDIO14" : 13,
+        "AUDIO15" : 14, 
+        "AUDIO16" : 15,
+        "SQUARE_WF": WAVEFORMS.square,
+        "SAW_WF": WAVEFORMS.sawtooth,
+        "TRI_WF": WAVEFORMS.triangle,
+        "NOISE_WF": WAVEFORMS.noise,
+        
     }
     
     KEYWORDS = 
@@ -163,3 +184,7 @@ main_cam = camera_create();
 
 last_w = window_get_width();
 last_h = window_get_height();
+
+
+///AUDIO
+chip = new SOUND_CHIP();
