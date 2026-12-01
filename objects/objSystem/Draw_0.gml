@@ -275,7 +275,7 @@ if(room == rmConsole)
             
         }
        gpu_set_scissor(_scissor);
-
+    }
         ///VARIABLES PANE
         _pane_left = _seg_width * 4;
         _pane_top = _seg_height * 3;
@@ -333,5 +333,5 @@ if(room == rmConsole)
             
             gpu_set_scissor(_scissor);
         }
-    }
+    
 }
