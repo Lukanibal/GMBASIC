@@ -104,6 +104,7 @@ else
                 typed_text = "";
                 position = 1;
                 running = true;
+                program.output = "";
                 program.tokens = tokenize(program);
                 program.start();
                 _handled = true;

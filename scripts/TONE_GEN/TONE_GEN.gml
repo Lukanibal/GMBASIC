@@ -70,15 +70,22 @@ function SOUND_CHIP() constructor
         queue = -1;
         sound = -1;
     
-        for (var i = 0; i < array_length(buffers); ++i)
+        try
         {
-            if (buffer_exists(buffers[i]))
+            for (var i = 0; i < array_length(buffers); ++i)
             {
-                buffer_delete(buffers[i]);
+                if (buffer_exists(buffers[i]))
+                {
+                    buffer_delete(buffers[i]);
+                }
             }
+        
+            buffers = [];
         }
-    
-        buffers = [];
+        catch(_err)
+        {
+            notify($"MILDRED FAILED TO DEINITIALIZE!");
+        }
     }
 
     

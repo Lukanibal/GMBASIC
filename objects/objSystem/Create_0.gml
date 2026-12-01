@@ -1,3 +1,5 @@
+draw_set_font(fntCQMono);
+
 typed_text = "";
 program_text = "";
 running = false;

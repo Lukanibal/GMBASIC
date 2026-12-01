@@ -46,8 +46,8 @@ function load_theme(_file_name)
         }
     }
     
-    var _fi = file_text_open_write(program_directory+"theme.json");
-    var _data = file_text_write_string(_fi, json_stringify(global.theme));
+    _fi = file_text_open_write(program_directory+"theme.json");
+    _data = file_text_write_string(_fi, json_stringify(global.theme));
     file_text_writeln(_fi);
     file_text_close(_fi);
 }

@@ -1,5 +1,3 @@
-draw_set_font(fntCQMono);
-
 function TOKEN(_kind, _value, _color = c_white, _start = 1, _length = string_length(_value)) constructor 
 {
     kind = _kind;
@@ -26,7 +24,7 @@ function SCRIPT(_text = "") constructor
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.30.1";
+    output = $"GMBASIC v26.11.30.2";
     variables =  {};
     pc = 0;
     running = false;

@@ -21,7 +21,7 @@ if(_width != last_w || _height != last_h)
 
 
 //draw system background
-draw_set_color(back_color);
+draw_set_color(global.theme[$ "BACKGROUND"]);
 draw_rectangle(0, 0, _width, _height, false);
 
 if (!surface_exists(back_buffer))
@@ -171,19 +171,17 @@ if(_rows > _max_rows)
         _display_string = string_delete(_display_string, 1, string_pos("\n", _display_string));
     }
 }
-draw_text_ext(10, 10, _display_string, _row_h, room_width - 20);
+draw_text_ext(10, 10, _display_string, _row_h, 800);
 surface_reset_target();
 
-draw_surface_stretched(back_buffer, 0, 0, _seg_width * 4, (_seg_height * 3));
-
-
-camera_set_view_pos(surface_cam, 0, 0);
-camera_set_view_size(surface_cam, 800, 600);
-camera_apply(surface_cam);
-
-camera_set_view_pos(main_cam, 0, 0);
-camera_set_view_size(main_cam, _width, _height);
-camera_apply(main_cam);
+if(room == rmConsole)
+{
+    draw_surface_stretched(back_buffer, 0, 0, _seg_width * 4, (_seg_height * 3));
+}
+else
+{
+    draw_surface_stretched(back_buffer, 0, 0, 800, 600);
+}
 
 
 if(program.waiting_for_input)
@@ -213,10 +211,11 @@ if(room == rmConsole)
     
     draw_set_color(global.theme[$ "BACKGROUND"]);
     draw_rectangle(_pane_left, _pane_top, _pane_left + _pane_width, _pane_top + _pane_height, false);
-    draw_set_color(text_color);
+    var _ida_col = global.theme[$ "TEXT"];
+    draw_set_color(_ida_col);
     
-    draw_line_width_colour(_seg_width * 4, _seg_height * 3, _seg_width * 4,_height, 4, text_color, text_color);
-    draw_line_width_colour(0, _seg_height * 3, _width, _seg_height * 3, 4, text_color, text_color);
+    draw_line_width_colour(_seg_width * 4, _seg_height * 3, _seg_width * 4,_height, 4, _ida_col, _ida_col);
+    draw_line_width_colour(0, _seg_height * 3, _width, _seg_height * 3, 4, _ida_col, _ida_col);
     
     
     if(program.loaded && show_program)
@@ -295,6 +294,7 @@ if(room == rmConsole)
         if(view_vars)
         {
             gpu_set_scissor(_pane_left, _pane_top, _pane_width, _pane_height);
+            draw_set_color(global.theme[$ "TEXT"]);
             draw_text(_pane_left, _pane_top, "VARIABLES:");
     
             for (var _i = _first; _i <= _last; _i++)
@@ -321,7 +321,7 @@ if(room == rmConsole)
             
             
             gpu_set_scissor(_pane_left, _pane_top, _pane_width, _pane_height);
-            
+            draw_set_color(global.theme[$ "TEXT"]);
             draw_text(_pane_left, _pane_top, "CONSOLE:");
             
             for (var _i = _first; _i <= _last; _i++)
