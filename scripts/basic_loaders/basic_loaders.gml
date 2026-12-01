@@ -126,7 +126,7 @@ function load_project(_compiled = false)
     
     if(!_compiled)
     {
-        _filename = get_open_filename("GMBASIC FILE|*.BAS;*.bas|GMBASIC Project|*.GMBP", "");
+        _filename = get_open_filename("GMBASIC Project|*.GMBP|BASIC FILE|*.BAS;*.bas", "");
     }
     else 
     {
