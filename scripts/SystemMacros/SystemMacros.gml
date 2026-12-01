@@ -188,7 +188,7 @@ function SCRIPT(_text = "") constructor
             var _token = self.tokens[_i];
             program_line ++;
             
-            if( program_line > array_length(lines)) 
+            if( program_line >= array_length(lines)) 
             {
                 program_line = 0;
             }
@@ -255,6 +255,7 @@ function SCRIPT(_text = "") constructor
                         }
                         else
                         {
+                            program_line = _target;
                             _i = _target;
                         }
                     }
@@ -295,6 +296,7 @@ function SCRIPT(_text = "") constructor
                         else
                         {
                             array_push(self.call_stack, _i + 2);
+                            program_line = _target;
                             _i = _target;
                         }
                     }
@@ -308,7 +310,9 @@ function SCRIPT(_text = "") constructor
                     }
                     else
                     {
-                        _i = array_pop(self.call_stack);
+                        var _ret = array_pop(self.call_stack);
+                        program_line = _ret;
+                        _i = _ret;
                     }
                 }
                 else if (_token.value == "END")
@@ -343,7 +347,6 @@ function SCRIPT(_text = "") constructor
                             self.input_var = self.tokens[_i + 2].value;
                             self.input_mode = "KEY";
                             self.waiting_for_input = true;
-                            
                             _i += 3;
                             _running = false;
                         }
@@ -360,7 +363,6 @@ function SCRIPT(_text = "") constructor
                         self.input_text = "";
                         keyboard_string = "";
                         self.waiting_for_input = true;
-                        
                         _i += 2;
                         _running = false;
                     }
@@ -477,7 +479,7 @@ function SCRIPT(_text = "") constructor
                     }
                     else
                     {
-                        self.variables[$ self.tokens[_i + 1].value] = array_create(floor(_size) + 1, 0);
+                        self.variables[$ self.tokens[_i + 1].value] = array_create(floor(_size) + 1, 0)
                         _i += 5;
                     }
                 }
@@ -544,7 +546,7 @@ function SCRIPT(_text = "") constructor
                             
                             if (_branch_start == -1)
                             {
-                                _i = _end;
+                                 _i = _end;
                             }
                             else if (_branch_start + 1 >= _len || self.tokens[_branch_start].kind != "WORD" || self.tokens[_branch_start].value != "GOTO" || self.tokens[_branch_start + 1].kind != "NUMBER")
                             {
@@ -611,6 +613,7 @@ function SCRIPT(_text = "") constructor
                 }
             }
         }
+        
         
         
         if(objSystem.show_highlight)
@@ -839,7 +842,7 @@ function tokenizer(_line, _tokens = [])
                     _next = string_char_at(_line, _i + 1);
                 }
                 
-                if ((_ch == "<" && (_next == ">" || _next == "=")) || (_ch == ">" && _next == "="))
+                if ((_ch == "<" && (_next == ">" || _next == "=")) || (_ch == ">" && _next == "=") || (_ch == "|" && _next == "|") || (_ch == "&" && _next == "&") || (_ch == "!" && _next == "="))
                 {
                     _i += 2;
                     array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, global.theme[$ "TEXT"], _start, 2));
@@ -927,24 +930,36 @@ function operator_pecedence(_op)
 {
     switch(_op)
     {
+        
+        case "||": 
+            return 0;
+            
+        case "&&":
+            return 1;
+            
         case "=":
+        case "==":
         case "<>":
+        case "!=":
+            return 2;    
+            
         case "<":
         case ">":
         case "<=":
         case ">=":
-            return 0;
+            return 3;
         
         case "+":
         case "-":
-            return 1;
+            return 4;
             
         case "*":
         case "/":
-            return 2;
+            return 5;
             
+        case "!":
         case "NEG":
-            return 3;
+            return 6;    
     }
     
     return 0;
@@ -957,7 +972,7 @@ function is_math_op(_value)
 
 function is_expr_op(_value)
 {
-    return (is_math_op(_value) || _value == "=" || _value == "<>" || _value == "<" || _value == ">" || _value == "<=" || _value == ">=" || _value == "MOD");
+    return (is_math_op(_value) || _value == "=" || _value == "<>" || _value == "<" || _value == ">" || _value == "<=" || _value == ">=" || _value == "||" || _value == "&&");
 }
 
 function lengthdir_z(_len, _pitch) 
@@ -1083,6 +1098,10 @@ function to_postfix(_tokens, _start)
             if (_value == "-" && _expect_value)
             {
                 array_push(_ops, new TOKEN("UNARY", "NEG"));
+            }
+            else if (_value == "!" && _expect_value)
+            {
+                array_push(_ops, new TOKEN("UNARY", "!"));
             }
             else
             {
@@ -2351,6 +2370,18 @@ function evaluate_postfix(_pf)
                     array_push(_values, 0);
                     break;
                 }
+                case function_ids.DRAW_TEXT:
+                {
+                    if (_arg_count != 3)
+                    {
+                        notify("DRAW_TEXT: EXPECTS 3 ARGUMENTS", true);
+                        return 0;
+                    }
+                    
+                    array_push(objSystem.program.graphics_build, {kind: "DRAW_TEXT", x:_args[0], y:_args[1], text:_args[2]});
+                    array_push(_values, 0);
+                    break;
+                } 
                 default:
                 {
                     notify("UNKNOWN FUNCTION", true);
@@ -2366,8 +2397,18 @@ function evaluate_postfix(_pf)
                 return 0;
             }
         
-            var _op = array_pop(_values);
-            array_push(_values, 0 - _op);
+            if(_token.value == "NEG")
+            {
+                var _op = array_pop(_values);
+                array_push(_values, 0 - _op);
+            }
+            else
+            if(_token.value == "!")
+            {
+                var _op = array_pop(_values);
+                array_push(_values, (_op == 0) ? 1 : 0);
+            }
+            
         }
         else if (_token.kind == "SYMBOL" && is_expr_op(_token.value))
         {
@@ -2451,6 +2492,26 @@ function evaluate_postfix(_pf)
                     _result = (_left >= _right); 
                     break;
                 }
+                case "||": 
+                {
+                    _result = (_left || _right); 
+                    break;
+                }
+                case "&&": 
+                {
+                    _result = (_left && _right); 
+                    break;
+                }
+                case "==": 
+                {
+                    _result = (_left == _right); 
+                    break;
+                }
+                case "!=": 
+                {
+                    _result = (_left != _right); 
+                    break;
+                } 
                     
                     
             }

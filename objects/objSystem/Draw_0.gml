@@ -109,6 +109,10 @@ if(!array_equals(program.graphics_last, program.graphics_build))
         {
             draw_sprite_stretched(_item.sprite, _item.frame, _item.x1, _item.y1, _item.width, _item.height);
         }
+        else if (_item.kind == "DRAW_TEXT")
+        {
+            draw_text(_item.x, _item.x, _item.text);
+        }
         else if (_item.kind == "VERTEX_SUBMIT")
         {
             gpu_set_ztestenable(true);

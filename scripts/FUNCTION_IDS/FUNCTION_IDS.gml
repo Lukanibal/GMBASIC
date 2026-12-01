@@ -120,8 +120,10 @@ enum function_ids
     ZIP_UNZIP,
     
     //sounds
-    TONE
+    TONE,
     
+    ///text drawing funcs
+    DRAW_TEXT, 
     
     
 }

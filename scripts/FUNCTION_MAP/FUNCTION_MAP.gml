@@ -117,7 +117,11 @@ global.function_bridge =
     "ZIP_UNZIP" : function_ids.ZIP_UNZIP,
     
     //sounds
-    "TONE" : function_ids.TONE
+    "TONE" : function_ids.TONE,
+    
+    ///tetx funcs
+    "DRAW_TEXT" : function_ids.DRAW_TEXT,
+    
 }
 
 
