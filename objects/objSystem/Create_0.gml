@@ -154,9 +154,11 @@ call_later(0.5, time_source_units_seconds, function()
 
 tasks = [];
 program = new SCRIPT();
-program.add_line("10 TYPE NEW TO BEGIN A NEW BASIC PROGRAM", false);
-program.add_line("20 TYPE RUN OR HIT F5 TO RUN THE PROGRAM ", false);
-program.add_line("30 AND HIT ESCAPE TO GO BACK TO EDIT MODE", false)
+program.add_line("10 'TYPE NEW TO BEGIN A NEW BASIC PROGRAM", false);
+program.add_line("20 'TYPE RUN OR HIT F5 TO RUN THE PROGRAM ", false);
+program.add_line("30 'AND HIT ESCAPE TO GO BACK TO EDIT MODE", false);
+program.add_line("40 'GMBASIC v26.11.30.2");
+program.start();
 back_task = -1;
 
 char_width = string_width("M");
@@ -190,3 +192,9 @@ last_h = window_get_height();
 
 ///AUDIO
 chip = new SOUND_CHIP();
+
+
+_display_lines = [];
+_row_h = 24;
+_margin = 10;
+_text_w = 800;

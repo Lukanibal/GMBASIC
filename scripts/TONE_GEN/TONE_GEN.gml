@@ -61,7 +61,7 @@ function SOUND_CHIP() constructor
     }
     sound = audio_play_sound(self.queue, 0, true);
     
-    chip_destroy = function()
+    destroy = function()
     {
         if (queue < 0) return;
     

@@ -1,6 +1,5 @@
-![GMBASIC Logo](options/main/template_icon.png)
 # GMBASIC Language Reference
-CURRENT LANGUAGE SPEC AS OF `v26.11.29.0`
+CURRENT LANGUAGE SPEC AS OF `v26.12.2.0`
 
 A LIVE DEMO OF GMBASIC CAN BE FOUND ON ITCH.IO, YOU CAN ALSO DOWNLOAD A WINDOWS BUILD OF IT [HERE!](https://lukanspellweaver.itch.io/gmbasic)
 
@@ -30,7 +29,15 @@ It is recommended to go in increments of `10` so you have wiggle room for mistak
 ```
 `ELSE` is optional. With no `ELSE`, a false condition falls through to the next line.  
 
-`GOSUB`/`RETURN` are supported in `v26.11.26.1` and on, and allow subroutines and up to 64 levels of recursion currently!
+`GOSUB`/`RETURN` are supported in `v26.11.26.1` and on, and allow subroutines and up to 64 levels of recursion currently!  
+
+`LABEL`s may be created to take the place of `LINE NUMBERS` in `GOTO` and `GOSUB` statements.
+`LABEL`s are created like so:
+```basic
+10 START:
+20 PRINT "HELLO WORLD!"
+30 GOTO START
+```
 
 A simple `GOSUB` example:
 ```basic
@@ -43,7 +50,7 @@ A simple `GOSUB` example:
 
 ```
 
-`GOTO <LINE NUMBER>` is also supported for _BASIC_ loops, `<LINE NUMBER>` MUST be a literal number and not a variable!  
+`GOTO <LINE NUMBER>` is also supported for _BASIC_ loops, `<LINE NUMBER>` MUST be a literal number or a `LABEL` and not a variable!  
 
 ```basic
 10 PRINT "START\N"
@@ -57,10 +64,9 @@ A simple `GOSUB` example:
 `END` Ends the program  
 ## Editor Commands  
 
->[!HEY, LISTEN!]
+>[!NOTE]
 >If you want to `SAVE` your work, please use `NEW` to initialize a project folder!  
->You can drop a pre existing .bas file into this folder, rename it to MAIN.BAS, and reload it via the `LOAD` command to load older projects!  
->Choose the GMBASIC File dropdown and select GMBASIC PROJECT and load `MAIN.GMBP`, soon this will be the default!
+>You can drop a pre existing .bas file into this folder, rename it to MAIN.BAS, and reload it via the `LOAD` command to load older projects!
 
 The Editor itself has some useful commands that cannot be used in a BASIC program.  
 |COMMAND | Description |
@@ -145,16 +151,20 @@ Mixed with the math commands below, you can perform more complex calculations.
 ## Operators 
 | OPERATOR | Description |
 |---|---|
-|`=`|Assigns in LET, compares everywhere else. Works on strings too!|
-|`<>`|Not equal to. Gives `1` if the two values are different, otherwise `0`.|
-|`<`|Less than. Gives `1` if the left value is smaller than the right, otherwise `0`.|
-|`>`|Greater than. Gives `1` if the left value is larger than the right, otherwise `0`.|
-|`<=`|Less than or equal to. Gives `1` if the left value is smaller than or equal to the right, otherwise `0`.|
-|`>=`|Greater than or equal to. Gives `1` if the left value is larger than or equal to the right, otherwise `0`.|
-|`+`|Adds `NUMBERS`. If either side is a `STRING`, joins the two sides together as text instead.|
-|`-`|Subtract `NUMBERS` or unary negation.|
-|`*`|Multiply `NUMBERS`.|
-|`/`|Divide `NUMBERS`. Dividing by `0` shows an error.|
+|`=`| Assigns in LET, compares everywhere else. Works on strings too!|
+|`<>`| Not equal to. Gives `1` if the two values are different, otherwise `0`.|
+|`<`| Less than. Gives `1` if the left value is smaller than the right, otherwise `0`.|
+|`>`| Greater than. Gives `1` if the left value is larger than the right, otherwise `0`.|
+|`<=`| Less than or equal to. Gives `1` if the left value is smaller than or equal to the right, otherwise `0`.|
+|`>=`| Greater than or equal to. Gives `1` if the left value is larger than or equal to the right, otherwise `0`.|
+|`+`| Adds `NUMBERS`. If either side is a `STRING`, joins the two sides together as text instead.|
+|`-`| Subtract `NUMBERS` or unary negation.|
+|`*`| Multiply `NUMBERS`.|
+|`/`| Divide `NUMBERS`. Dividing by `0` shows an error.|
+|`!`| Unary NOT.|
+|`!=`| Same as Not Equals.|
+|`&&`| Logical AND.|
+|`\|\|`| Logical OR.|
   ___
 
 Operators are evaluated in this order, from first to last: `*` and `/`, then `+` and `-`, then the comparisons. Use parentheses to change the order.  
@@ -257,6 +267,7 @@ The Y Vector INCREASES down the screen.
 | `TRI(X1, Y1, X2, Y2, X3, Y3)`| Draws a triangle outline with the points at `(X1, Y1)`, `(X2, Y2)`, and `(X3, Y3)` respectively|
 | `FTRI(X1, Y1, X2, Y2, X3, Y3)`| Draws a filled triangle with the points at `(X1, Y1)`, `(X2, Y2)`, and `(X3, Y3)` respectively|
 | `MAKECOLORRGB(R, G, B)`| Returns a color with the rbg values set to `RGB` respectivly.|
+| `DRAW_TEXT(X, Y, STRING)`| Draws `STRING` at `(X, Y)` on the canvas.|
    ___
 
 ### Drawing Sprites  

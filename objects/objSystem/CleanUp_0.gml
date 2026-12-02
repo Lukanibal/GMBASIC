@@ -1,2 +1,2 @@
-chip.chip_destroy();
+chip.destroy();
 

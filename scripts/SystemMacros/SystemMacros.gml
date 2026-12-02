@@ -24,7 +24,7 @@ function SCRIPT(_text = "") constructor
     func_cache = [];
     if_cache = [];
     let_cache = [];
-    output = $"GMBASIC v26.11.30.2";
+    output = $"";
     variables =  {};
     pc = 0;
     running = false;
@@ -207,7 +207,7 @@ function SCRIPT(_text = "") constructor
                 
                 if(self.tokens[_i + 1].value == ":")
                 {
-                    jump_table[$ self.tokens[_i].value] = program_line;
+                    jump_table[$ self.tokens[_i].value] = _i;//program_line;
                     _i += 2;
                 }
                 else
@@ -827,7 +827,6 @@ function tokenizer(_line, _tokens = [])
             {
                 _next = string_char_at(_line, _i + 1);
             }
-            
             if ((_ch == "<" && (_next == ">" || _next == "=")) ||  (_ch == ">" && _next == "="))
             {
                 array_push(_tokens, new TOKEN("SYMBOL", _ch + _next, global.theme[$ "TEXT"]));
@@ -836,7 +835,7 @@ function tokenizer(_line, _tokens = [])
             else
             {
                 var _start = _i;
-                var _next = "";
+                _next = "";
                 if (_i < _len)
                 {
                     _next = string_char_at(_line, _i + 1);
@@ -849,8 +848,8 @@ function tokenizer(_line, _tokens = [])
                 }
                 else
                 {
-                    _i++;
                     array_push(_tokens, new TOKEN("SYMBOL", _ch, global.theme[$ "TEXT"], _start, 1));
+                    _i++;
                 }
             }
         }
@@ -1093,37 +1092,30 @@ function to_postfix(_tokens, _start)
                 return [];
             }
         }
+        else if (_token.kind == "SYMBOL" && _expect_value && (_value == "-" || _value == "!"))
+        {
+            array_push(_ops, new TOKEN("UNARY", _value == "-" ? "NEG" : "!"));
+        }
         else if (_token.kind == "SYMBOL" && is_expr_op(_value))
         {
-            if (_value == "-" && _expect_value)
+            while (array_length(_ops) > 0)
             {
-                array_push(_ops, new TOKEN("UNARY", "NEG"));
-            }
-            else if (_value == "!" && _expect_value)
-            {
-                array_push(_ops, new TOKEN("UNARY", "!"));
-            }
-            else
-            {
-                while (array_length(_ops) > 0)
+                var _top = _ops[array_length(_ops) - 1];
+                if (_top.value == "(")
                 {
-                    var _top = _ops[array_length(_ops) - 1];
-                    if (_top.value == "(")
-                    {
-                        break;
-                    }
-                    if (operator_pecedence(_top.value) >= operator_pecedence(_value))
-                    {
-                        array_push(_output, array_pop(_ops));
-                    }
-                    else
-                    {
-                        break;
-                    }
+                    break;
                 }
-                array_push(_ops, _token);
-                _expect_value = true;
+                if (operator_pecedence(_top.value) >= operator_pecedence(_value))
+                {
+                    array_push(_output, array_pop(_ops));
+                }
+                else
+                {
+                    break;
+                }
             }
+            array_push(_ops, _token);
+            _expect_value = true;
         }
         else
         {

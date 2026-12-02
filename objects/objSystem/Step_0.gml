@@ -14,6 +14,7 @@ if (program.waiting_for_input)
             program.input_mode = "";
             program.input_text = "";
             keyboard_string = "";
+            keyboard_lastkey = vk_nokey;
             program.steps = 0;
         }
 }
@@ -34,6 +35,8 @@ else
                 can_delete = true;
             });
             can_delete = false;
+            keyboard_lastkey = vk_nokey;
+            keyboard_string = "";
         }
         
         if(keyboard_lastkey == vk_left)
@@ -47,6 +50,8 @@ else
                 can_move = true;
             });
             can_move = false;
+            keyboard_lastkey = vk_nokey;
+            keyboard_string = "";
        }
        
        if(keyboard_lastkey == vk_right)
@@ -60,6 +65,8 @@ else
                 can_move = true;
             });
             can_move = false;
+            keyboard_lastkey = vk_nokey;
+            keyboard_string = "";
        }
     }
     
@@ -98,6 +105,8 @@ else
                 typed_text = "";
                 position = 1;
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            if(typed_text == "RUN")
            {
@@ -108,15 +117,19 @@ else
                 program.tokens = tokenize(program);
                 program.start();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }
            if(typed_text == "STOP")
            {
-                   typed_text = "";
-                   position = 1;
-                   running = false;
-                   program.running = false;
-                   program.steps = 0;
-                   _handled = true;
+                typed_text = "";
+                position = 1;
+                running = false;
+                program.running = false;
+                program.steps = 0;
+                _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
             if (string_pos("SPRITE ", typed_text) == 1)
             {
@@ -172,11 +185,16 @@ else
                 typed_text = "";
                 position = 1;
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
                 
             }
            else
            if(typed_text == "RESTART")
            {
+                
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
                 game_restart();
            }
            else
@@ -187,6 +205,8 @@ else
                  position = 1;
                  program.output = "";
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }else
             if(typed_text == "THEME")
            {
@@ -198,6 +218,8 @@ else
                 typed_text = "";
                 position = 1;
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }
             else if(typed_text == "HELP" || typed_text == "?")
             {
@@ -206,6 +228,8 @@ else
                 var _options = "toolbar=0, location=0, menubar=0";
                 
                 url_open_full("https://lukanibal.github.io/GMBASIC", "_top", _options);
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            else
            if(string_pos("NEW ", typed_text) == 1)
@@ -227,6 +251,8 @@ else
                     }
                 }
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }
            else
            if(typed_text == "LOAD")
@@ -235,6 +261,8 @@ else
                 position = 1; 
                 load_project();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
             else
             if(typed_text == "COPY")
@@ -243,6 +271,8 @@ else
                 position = 1; 
                 clipboard_set_text(program.to_text());
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
             else
             if(string_count("COPY ", typed_text))
@@ -264,6 +294,8 @@ else
                 if(!_handled)
                 notify("NOT FOUND OR INVALID LINE NUMBER TO COPY");
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            else
            if(typed_text == "PASTE")
@@ -272,6 +304,8 @@ else
                 position = 1; 
                 load_basic_from_clipboard();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            else
             if(typed_text == "BUILD")
@@ -280,6 +314,8 @@ else
                 position = 1;
                 compile();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
             else
             if(string_count("AUTO ", typed_text))
@@ -294,6 +330,8 @@ else
                 typed_text = "";
                 position = 1; 
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            else
            if(typed_text == "SAVE")
@@ -302,6 +340,8 @@ else
                 position = 1;
                 objSystem.project.to_file();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }
            else
            if(string_count("TEXTCOLOR",typed_text) && !string_count("SETDRAWCOLOR",typed_text))
@@ -323,6 +363,8 @@ else
                 ini_write_real("SETTINGS", "TEXT", text_color);
                 ini_close();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
             else if(string_count("BACKGROUND",typed_text))
             {
@@ -341,6 +383,8 @@ else
                  ini_write_real("SETTINGS", "BACK", back_color);
                  ini_close();
                 _handled = true;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
            }
            else 
            if (!_handled)
@@ -356,6 +400,8 @@ else
                 }
             
                 position = 1;
+                keyboard_lastkey = vk_nokey;
+                keyboard_string = "";
             }
            
        }

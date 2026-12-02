@@ -111,7 +111,7 @@ if(!array_equals(program.graphics_last, program.graphics_build))
         }
         else if (_item.kind == "DRAW_TEXT")
         {
-            draw_text(_item.x, _item.x, _item.text);
+            draw_text_ext_colour(_item.x, _item.x, _item.text, 24, 1000, graphics_color, graphics_color, graphics_color, graphics_color, 1.0);
         }
         else if (_item.kind == "VERTEX_SUBMIT")
         {
@@ -140,42 +140,12 @@ surface_set_target(back_buffer);
 
 draw_set_halign(fa_left);
 draw_set_color(text_color);
-var _display_string = "";
-var _num = 0;
-var _out = program.output;
-var __len = string_length(_out);
-for(var _i = 1; _i <= __len; _i++)
-{
-    var _c = string_char_at(_out, _i);
-    
-    if(_c == "\n" || _c == "\r")
-    {
-        _display_string += _c;
-        _num = 0;
-        continue;
-    }
-    
-    if(_num == 80)
-    {
-        _display_string += "\r\n";
-        _num = 0;
-    }
-    
-    _display_string += _c;
-    _num++;
-}
+var _display_string = string_replace_all(program.output, "\r\n", "\n");
+_display_string = string_replace_all(_display_string, "\r", "\n");
 
-var _row_h = 24;
-var _max_rows = floor(_seg_height * 3 / _row_h);
-var _rows = string_count("\n", _display_string) + 1;
-if(_rows > _max_rows)
-{
-    repeat(_rows - _max_rows)
-    {
-        _display_string = string_delete(_display_string, 1, string_pos("\n", _display_string));
-    }
-}
 draw_text_ext(10, 10, _display_string, _row_h, 800);
+
+
 surface_reset_target();
 
 if(room == rmConsole)
